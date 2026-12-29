@@ -1,0 +1,61 @@
+[project]
+name = "agent-engineering-lab"
+version = "0.1.0"
+description = "8-week hands-on Python AI Agent engineering lab powered by DeepSeek"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "openai>=1.60.0",
+    "pydantic>=2.10.0",
+    "python-dotenv>=1.0.1",
+    "rich>=13.9.0",
+    "tenacity>=9.0.0",
+    "jinja2>=3.1.4",
+    "httpx>=0.28.0",
+]
+
+[project.optional-dependencies]
+rag = [
+    "lancedb>=0.18.0",
+    "fastembed>=0.5.0",
+    "rank-bm25>=0.2.2",
+]
+mcp = [
+    "mcp>=1.6.0",
+]
+langgraph = [
+    "langgraph>=0.3.0",
+    "langgraph-checkpoint-sqlite>=2.0.0",
+    "langchain-openai>=0.3.0",
+    "fastapi>=0.115.0",
+    "uvicorn>=0.34.0",
+]
+evals = [
+    "langfuse>=2.59.0",
+    "docker>=7.1.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.25.0",
+    "ruff>=0.9.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["shared"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
